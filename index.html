@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塞北行记 · 内蒙古东北13日路线图（2026.08.02–08.14）</title>
+<meta name="description" content="内蒙古·东北13日旅行路线图：承德→乌兰布统→西乌旗→乌兰毛都→阿尔山→乌兰浩特→长春，含交互地图与逐日行程。">
+<!-- 字体使用 loli.net 镜像（Google Fonts 国内常不可达）；Leaflet 的 CSS/JS 由底部脚本按多 CDN 自动回退加载 -->
+<link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+<link href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16382E; --ink-soft:#3E5A50; --mut:#6E7F74;
+  --paper:#F2EFE3; --card:#FFFDF4;
+  --gold:#E0B45C; --gold-deep:#B98A33; --gold-light:#F6E7C1;
+  --s1:#D99A2B; --s2:#4F9440; --s3:#238883; --s4:#D4593B; --s5:#B03A5B; --s6:#4A7FB5;
+  --contour-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='none' stroke='%23EFCB7E' stroke-opacity='.06' stroke-width='1.3'%3E%3Cpath d='M0 90 Q130 40 260 90 T520 90'/%3E%3Cpath d='M0 180 Q130 130 260 180 T520 180'/%3E%3Cpath d='M0 270 Q130 220 260 270 T520 270'/%3E%3Cpath d='M0 360 Q130 310 260 360 T520 360'/%3E%3Cpath d='M0 450 Q130 400 260 450 T520 450'/%3E%3C/g%3E%3C/svg%3E");
+  --contour-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='none' stroke='%2316382E' stroke-opacity='.05' stroke-width='1.3'%3E%3Cpath d='M0 90 Q130 40 260 90 T520 90'/%3E%3Cpath d='M0 180 Q130 130 260 180 T520 180'/%3E%3Cpath d='M0 270 Q130 220 260 270 T520 270'/%3E%3Cpath d='M0 360 Q130 310 260 360 T520 360'/%3E%3Cpath d='M0 450 Q130 400 260 450 T520 450'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans SC',sans-serif; color:var(--ink);
+  background:var(--paper) var(--contour-light);
+  line-height:1.75; font-size:15.5px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+
+/* ============ 头部：路票 ============ */
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg,#0B241D 0%,#0E2F26 55%,#123A2F 100%);
+  padding-bottom:150px;
+}
+.hero::before{content:'';position:absolute;inset:0;background-image:var(--contour-dark);pointer-events:none}
+.sun{
+  position:absolute; right:15%; bottom:105px; width:115px; height:115px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#F9E3AC,#E0B45C 58%,rgba(224,180,92,0) 74%);
+  box-shadow:0 0 90px 34px rgba(224,180,92,.26);
+  animation:sunpulse 7s ease-in-out infinite; z-index:0;
+}
+@keyframes sunpulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.07);opacity:1}}
+.cloud{
+  position:absolute; border-radius:50%; filter:blur(7px); pointer-events:none;
+  background:radial-gradient(closest-side,rgba(239,203,126,.15),transparent 72%);
+}
+.c1{width:280px;height:70px;top:16%;left:8%;animation:drift 26s ease-in-out infinite alternate}
+.c2{width:200px;height:54px;top:34%;right:12%;animation:drift 32s ease-in-out infinite alternate-reverse}
+.c3{width:340px;height:80px;top:6%;left:48%;animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-46px)}to{transform:translateX(52px)}}
+.plane{position:absolute;top:0;left:0;font-size:21px;opacity:0;z-index:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+@supports (offset-path:path('M0 0 L10 10')){
+  .plane{opacity:.9;offset-path:path('M -80 170 C 380 30 900 10 1700 150');offset-rotate:auto 45deg;animation:fly 17s linear infinite}
+}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+.hills{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:175px;z-index:1;display:block}
+
+.ticket{
+  position:relative; z-index:2; max-width:1080px; margin:0 auto;
+  padding:66px 28px 46px; display:grid; grid-template-columns:1fr 300px; gap:0;
+}
+.tk-eyebrow{color:var(--gold);letter-spacing:5px;font-size:13px;font-weight:700;margin-bottom:14px}
+.tk-eyebrow::before{content:'—— ';color:rgba(239,203,126,.5)}
+.tk-eyebrow::after{content:' ——';color:rgba(239,203,126,.5)}
+.tk-title{
+  font-family:'Ma Shan Zheng',cursive; font-weight:400;
+  font-size:clamp(58px,9vw,100px); line-height:1.05; color:var(--gold-light);
+  text-shadow:0 4px 26px rgba(224,180,92,.28);
+}
+.seal{
+  display:inline-block; vertical-align:14px; margin-left:16px;
+  width:46px;height:46px;line-height:46px;text-align:center;
+  font-family:'Ma Shan Zheng',cursive;font-size:24px;color:#FBEFDF;
+  background:#C13B3B;border-radius:7px;transform:rotate(-7deg);
+  box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,240,220,.35);
+}
+.tk-sub{color:#CFE0D4;font-size:16.5px;margin-top:14px}
+.tk-route-mini{color:var(--gold);font-weight:700}
+.tk-tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.tk-tags span{
+  border:1px solid rgba(239,203,126,.42);color:#EFD9A8;padding:4px 14px;border-radius:999px;
+  font-size:13px;letter-spacing:1px;transition:.25s;cursor:default;
+}
+.tk-tags span:hover{background:rgba(224,180,92,.14);transform:translateY(-2px)}
+.tk-stub{
+  border-left:2px dashed rgba(239,203,126,.45); padding:8px 0 8px 28px; position:relative;
+  display:flex;flex-direction:column;gap:10px;justify-content:center;
+}
+.tk-stub::before{
+  content:'✂';position:absolute;left:-12px;top:-6px;transform:rotate(90deg);
+  color:rgba(239,203,126,.6);font-size:15px;
+}
+.stub-label{font-size:10px;letter-spacing:4px;color:rgba(246,231,193,.55);font-weight:700}
+.stub-route b{font-size:36px;letter-spacing:2px;font-weight:900;color:var(--gold-light)}
+.stub-plane{color:var(--gold);margin:0 12px;display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stub-date{font-family:'Ma Shan Zheng',cursive;font-size:24px;color:var(--gold)}
+.stub-meta{display:flex;gap:14px;font-size:12px;color:#B9CDBF;letter-spacing:1px}
+.barcode{
+  height:34px;border-radius:2px;opacity:.85;margin-top:4px;
+  background:repeating-linear-gradient(90deg,#F6E7C1 0 2px,transparent 2px 5px,#F6E7C1 5px 6px,transparent 6px 8px,#F6E7C1 8px 11px,transparent 11px 14px,#F6E7C1 14px 15px,transparent 15px 19px);
+}
+.stub-code{font-size:9px;letter-spacing:3.5px;color:rgba(246,231,193,.5)}
+
+/* ============ 数据条 ============ */
+.statsbar{
+  position:relative;z-index:3;max-width:1000px;margin:-56px auto 0;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;
+  background:var(--card);border:2px solid var(--ink);border-radius:12px;
+  box-shadow:9px 9px 0 rgba(22,56,46,.12);padding:20px 8px;
+}
+.stat+.stat{border-left:1.5px dashed rgba(22,56,46,.22)}
+.stat b{font-size:clamp(30px,4vw,44px);font-weight:900;line-height:1.1}
+.stat i{font-style:normal;font-weight:800;color:var(--gold-deep);font-size:15px;margin-left:3px}
+.stat span{display:block;font-size:12px;color:var(--mut);letter-spacing:3px;margin-top:3px}
+
+/* ============ 通用 ============ */
+main{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding-top:76px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-eyebrow{
+  font-size:11px;letter-spacing:4px;color:var(--gold-deep);font-weight:800;text-transform:uppercase;
+  border:1px solid rgba(185,138,51,.5);padding:4px 11px;border-radius:4px;background:rgba(224,180,92,.12);
+}
+.sec-head h2{font-family:'ZCOOL XiaoWei',serif;font-weight:400;font-size:clamp(28px,4.5vw,40px);letter-spacing:2px}
+.sec-head h2 em{font-style:normal;font-family:'Ma Shan Zheng',cursive;color:var(--gold-deep);font-size:.82em;margin-left:6px}
+.sec-line{flex:1;min-width:60px;border-top:2px dashed rgba(22,56,46,.25);transform:translateY(-8px)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 地图 ============ */
+.map-frame{
+  background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:9px;
+  box-shadow:10px 12px 0 rgba(22,56,46,.10);
+}
+.map-stage{position:relative}
+#map{height:clamp(430px,68vh,650px);border:1px solid rgba(22,56,46,.35);border-radius:9px;background:#DDE8D8;z-index:1}
+.map-note{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;text-align:center;padding:20px;line-height:2;z-index:0}
+.map-legend{position:absolute;top:13px;left:13px;z-index:1000;display:flex;gap:7px;flex-wrap:wrap}
+.lg-chip{
+  display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--ink);
+  cursor:pointer;box-shadow:0 2px 6px rgba(22,56,46,.18);transition:.2s;
+}
+.lg-chip:hover{transform:translateY(-2px)}
+.lg-chip i{width:20px;border-top:4px solid var(--c);border-radius:3px}
+.lg-chip[data-layer="flight"] i{border-top-style:dashed}
+.lg-chip[data-layer="rail"] i{border-top-style:dotted;border-top-width:4px}
+.lg-chip.off{opacity:.38;text-decoration:line-through}
+.map-views{position:absolute;top:13px;right:13px;z-index:1000;display:flex;gap:7px}
+.map-views button,.map-basemap button{
+  background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:5px 13px;
+  font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(22,56,46,.18);transition:.2s;
+}
+.map-views button:hover,.map-basemap button:hover{background:var(--ink);color:var(--paper)}
+.map-basemap{position:absolute;left:13px;bottom:36px;z-index:1000;display:flex;gap:7px}
+.map-basemap button.on{background:var(--ink);color:var(--paper)}
+.map-foot{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.9}
+.map-toast{
+  position:absolute;left:50%;bottom:14px;transform:translate(-50%,10px);z-index:1000;
+  background:var(--ink);color:var(--paper);font-size:12.5px;font-weight:700;letter-spacing:.5px;
+  padding:7px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;
+}
+.map-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Leaflet 覆写 */
+.leaflet-container{font-family:'Noto Sans SC',sans-serif}
+.leaflet-popup-content-wrapper{
+  background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:9px;
+  box-shadow:6px 7px 0 rgba(22,56,46,.18);
+}
+.leaflet-popup-tip{background:var(--card);border:1px solid var(--ink)}
+.leaflet-popup-content{margin:13px 15px;line-height:1.55}
+.leaflet-control-zoom a{background:var(--card);color:var(--ink);border-color:rgba(22,56,46,.3)!important}
+.leaflet-control-attribution{background:rgba(255,253,246,.85)!important;color:var(--mut);font-size:10px}
+.leaflet-tooltip.city-label{
+  background:rgba(255,253,246,.94);border:1px solid rgba(22,56,46,.4);border-radius:4px;
+  color:var(--ink);font-weight:700;font-size:11px;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.18);
+}
+.leaflet-tooltip-right.city-label::before{border-right-color:rgba(22,56,46,.4)}
+.leaflet-tooltip.wp-tip{background:var(--ink);color:var(--paper);border:none;border-radius:4px;font-size:11px;padding:2px 9px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.leaflet-tooltip-top.wp-tip::before{border-top-color:var(--ink)}
+.dm{
+  position:relative;display:flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;
+  background:var(--c);color:#fff;border:2.5px solid var(--ink);border-radius:999px;
+  font-weight:900;font-size:12.5px;text-shadow:0 1px 1px rgba(0,0,0,.25);
+  box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap;
+  transform:translate(-50%,-50%);transition:transform .2s;
+}
+.dm:hover{transform:translate(-50%,-50%) scale(1.14)}
+.dm.active{animation:dmpulse 1s ease-out 2}
+@keyframes dmpulse{0%{box-shadow:0 0 0 0 rgba(22,56,46,.55)}100%{box-shadow:0 0 0 20px rgba(22,56,46,0)}}
+.fly-ico{font-size:17px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.pop{min-width:225px;max-width:270px}
+.pop-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-left:4px solid var(--c);padding-left:10px;margin-bottom:9px}
+.pop-h b{font-family:'ZCOOL XiaoWei',serif;font-size:18px;font-weight:400;letter-spacing:1px}
+.pop-h span{font-size:11px;color:var(--mut);white-space:nowrap}
+.pop ul{list-style:none;margin:0 0 11px;display:grid;gap:6px}
+.pop li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink-soft)}
+.pop li i{font-style:normal;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-top:2px;flex-shrink:0}
+.pop li b{color:var(--ink)}
+.pop-btn{
+  width:100%;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);
+  border-radius:7px;padding:7px 0;font-weight:800;font-size:12.5px;cursor:pointer;transition:.22s;
+}
+.pop-btn:hover{background:transparent;color:var(--ink)}
+
+/* ============ 时间轴 ============ */
+.timeline{position:relative;padding-left:88px;max-width:860px}
+.tl-rail{position:absolute;left:36px;top:8px;bottom:8px;width:3px;background:rgba(22,56,46,.15);border-radius:3px}
+.tl-fill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:3px;
+  background:linear-gradient(180deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6))}
+.day-card{
+  position:relative;background:var(--card);border:1.5px solid rgba(22,56,46,.24);
+  border-left:6px solid var(--seg);border-radius:10px;padding:18px 22px 16px;
+  margin-bottom:28px;transition:transform .3s,box-shadow .3s;
+}
+.day-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -16px rgba(22,56,46,.4)}
+.day-card.flash{animation:cardflash 1.5s ease}
+@keyframes cardflash{0%,55%{box-shadow:0 0 0 4px var(--seg),0 18px 34px -16px rgba(22,56,46,.5)}100%{box-shadow:0 0 0 0 transparent}}
+.dc-node{
+  position:absolute;left:-75px;top:14px;width:46px;height:46px;border-radius:50%;
+  background:var(--card);border:3px solid var(--seg);display:grid;place-content:center;text-align:center;
+  box-shadow:0 3px 8px rgba(22,56,46,.22);
+}
+.dc-node b{font-size:19px;font-weight:900;color:var(--seg);line-height:1}
+.dc-node i{font-style:normal;font-size:9px;color:var(--mut);letter-spacing:1px}
+.dc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.dc-date{background:var(--seg);color:#fff;padding:3px 12px;border-radius:6px;font-weight:800;font-size:13px;text-shadow:0 1px 1px rgba(0,0,0,.15)}
+.dc-seg{border:1.5px dashed rgba(22,56,46,.35);color:var(--ink-soft);padding:2px 11px;border-radius:999px;font-size:12px;letter-spacing:1px}
+.dc-trans{background:rgba(22,56,46,.07);padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.dc-title{font-family:'ZCOOL XiaoWei',serif;font-weight:400;font-size:25px;letter-spacing:1px;margin-bottom:10px}
+.dc-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.dc-chips span{
+  font-size:12.5px;background:rgba(22,56,46,.05);border:1px solid rgba(22,56,46,.16);
+  padding:2px 10px;border-radius:999px;transition:.2s;cursor:default;
+}
+.dc-chips span:hover{border-color:var(--seg);color:var(--seg);transform:translateY(-1px)}
+.dc-chips i{font-style:normal;color:var(--mut);font-size:11px}
+.dc-rows{list-style:none;display:grid;gap:7px}
+.dc-rows li{display:grid;grid-template-columns:22px 3.2em 1fr;gap:8px;align-items:start}
+.r-ico{font-size:15px;line-height:1.6}
+.dc-rows b{font-size:13px;font-weight:800;color:var(--ink);padding-top:1px}
+.dc-rows p{font-size:14.5px;color:var(--ink-soft)}
+.dc-map{
+  margin-top:13px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);
+  padding:6px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;transition:.22s;
+}
+.dc-map:hover{background:var(--seg);border-color:var(--seg);color:#fff;transform:translateY(-1px)}
+
+/* ============ 概览表 ============ */
+.table-card{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:9px 10px 0 rgba(22,56,46,.10)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+thead th{
+  background:var(--ink);color:var(--paper);font-family:'ZCOOL XiaoWei',serif;font-weight:400;
+  padding:13px 18px;letter-spacing:3px;font-size:15px;text-align:left;
+}
+tbody td{padding:13px 18px;border-top:1px dashed rgba(22,56,46,.2);font-size:14.5px;color:var(--ink-soft)}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(224,180,92,.14)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:9px;vertical-align:1px}
+td b{color:var(--ink);font-weight:800}
+
+/* ============ 提示 ============ */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:24px}
+.note{
+  background:var(--card);border:1.5px solid rgba(22,56,46,.26);border-radius:8px;
+  padding:24px 18px 18px;position:relative;box-shadow:0 12px 24px -15px rgba(22,56,46,.45);transition:.3s;
+}
+.note::before{
+  content:'';position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:88px;height:21px;background:rgba(224,180,92,.5);border:1px solid rgba(185,138,51,.35);
+}
+.note:nth-child(1){transform:rotate(-1.3deg)}
+.note:nth-child(2){transform:rotate(.9deg)}
+.note:nth-child(3){transform:rotate(-.7deg)}
+.note:nth-child(4){transform:rotate(1.2deg)}
+.note:hover{transform:rotate(0) translateY(-5px)}
+.n-ico{font-size:27px;display:block;margin-bottom:9px}
+.note h3{font-family:'ZCOOL XiaoWei',serif;font-weight:400;font-size:19px;letter-spacing:1px;margin-bottom:7px}
+.note p{font-size:13.5px;color:var(--ink-soft);line-height:1.9}
+
+footer{
+  background:var(--ink);color:#B9CDBF;text-align:center;padding:40px 20px 34px;margin-top:88px;
+  font-size:13.5px;letter-spacing:1.5px;
+}
+.foot-big{font-family:'Ma Shan Zheng',cursive;font-size:36px;color:var(--gold);display:block;margin-bottom:8px;letter-spacing:6px}
+
+/* ============ 响应式 ============ */
+@media (max-width:860px){
+  .ticket{grid-template-columns:1fr;padding-top:52px}
+  .tk-stub{border-left:none;border-top:2px dashed rgba(239,203,126,.45);padding:22px 0 0;margin-top:26px}
+  .tk-stub::before{content:none}
+  .statsbar{grid-template-columns:repeat(2,1fr);row-gap:16px}
+  .stat:nth-child(3){border-left:none}
+}
+@media (max-width:640px){
+  .timeline{padding-left:62px}
+  .tl-rail{left:22px}
+  .dc-node{left:-56px;width:38px;height:38px}
+  .dc-node b{font-size:15px}
+  .dc-node i{display:none}
+  #map{height:430px}
+  .map-basemap{bottom:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cloud,.plane,.sun,.stub-plane{animation:none}
+  .reveal{transition:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= 头部路票 ================= -->
+<header class="hero">
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <span class="sun"></span>
+  <span class="plane">✈️</span>
+  <svg class="hills" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 152 C160 96 300 128 470 106 C640 84 780 132 930 112 C1080 92 1240 62 1440 122 L1440 240 0 240 Z" fill="#14443A"/>
+    <path d="M0 182 C200 132 380 166 560 146 C740 126 900 172 1080 152 C1240 135 1340 162 1440 152 L1440 240 0 240 Z" fill="#0C3128"/>
+    <path d="M0 212 C240 176 420 202 640 186 C860 170 1080 206 1440 182 L1440 240 0 240 Z" fill="#071E17"/>
+    <g fill="#051711">
+      <path d="M1050 214 Q1082 178 1114 214 Z"/><rect x="1046" y="212" width="72" height="12" rx="2"/>
+      <rect x="1076" y="199" width="12" height="15" fill="#E0B45C" opacity=".85"/>
+      <path d="M1152 218 Q1174 193 1196 218 Z"/><rect x="1149" y="216" width="50" height="9" rx="2"/>
+    </g>
+    <path d="M320 84 q7 -7 14 0 M344 75 q7 -7 14 0 M1236 58 q7 -7 14 0" stroke="#EFCB7E" stroke-opacity=".5" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <div class="ticket">
+    <div class="tk-main">
+      <p class="tk-eyebrow">2026 · 盛夏 · 上海出发</p>
+      <h1 class="tk-title">塞北行记<span class="seal">行</span></h1>
+      <p class="tk-sub">内蒙古 · 东北 13 日环线 &nbsp;|&nbsp; <span class="tk-route-mini">承德 → 草原 → 火山 → 长春</span></p>
+      <div class="tk-tags">
+        <span>🏯 皇家园林</span><span>🌾 坝上草原</span><span>🐎 牧区河谷</span><span>🌋 火山天池</span><span>🛕 庙宇之城</span>
+      </div>
+    </div>
+    <div class="tk-stub">
+      <p class="stub-label">TRAVEL PASS · 路票</p>
+      <div class="stub-route"><b>SHA</b><span class="stub-plane">✈</span><b>CGQ</b></div>
+      <p class="stub-date">08.02 — 08.14</p>
+      <div class="stub-meta"><span>车次 · 草原号</span><span>座位 · 靠窗</span></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="stub-code">NEIMENGGU · DONGBEI PASS</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 数据条 ================= -->
+<div class="statsbar reveal">
+  <div class="stat"><b data-count="13">0</b><i>天</i><span>全程天数</span></div>
+  <div class="stat"><b data-count="12">0</b><i>晚</i><span>在外住宿</span></div>
+  <div class="stat"><b data-count="7">0</b><i>城</i><span>落脚城市</span></div>
+  <div class="stat"><b data-count="1800" data-suffix="+">0</b><i>km</i><span>自驾里程</span></div>
+</div>
+
+<main>
+  <!-- ================= 地图 ================= -->
+  <section id="mapsec">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Route Map</span>
+      <h2>地图版路线图<em>· 一路向北</em></h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="map-frame reveal">
+      <div class="map-stage">
+        <div class="map-legend">
+          <button class="lg-chip" data-layer="drive" style="--c:#4F9440"><i></i>自驾路线</button>
+          <button class="lg-chip" data-layer="flight" style="--c:#4A7FB5"><i></i>✈ 飞行</button>
+          <button class="lg-chip" data-layer="rail" style="--c:#7B5EA7"><i></i>🚄 高铁</button>
+        </div>
+        <div class="map-views">
+          <button data-view="route">自驾路线</button>
+          <button data-view="all">全景视图</button>
+        </div>
+        <div class="map-basemap">
+          <button data-base="topo" class="on">⛰ 地形</button>
+          <button data-base="street">🗺 街道</button>
+        </div>
+        <div id="map">
+          <div class="map-note">🗺 地图加载中…（正在自动选择可用的 CDN 源）</div>
+          <noscript><div class="map-note">需要启用 JavaScript 才能显示交互地图，下方行程不受影响。</div></noscript>
+        </div>
+        <div class="map-toast" id="mapToast" role="status"></div>
+      </div>
+    </div>
+    <p class="map-foot">＊ 本页地图为<b>示意路线</b>，非精确导航线，实际请以导航软件为准。原行程中的「根河」按当日走向（热水镇 → 黄岗梁）推断应为克什克腾旗<b>经棚镇</b>，图中已按此标注；点击图例可开关线路，点击编号站点可跳转对应日程。底图会自动挑选可用源（高德 → OpenTopoMap / CARTO → OSM）；高德底图采用国内坐标系，路线相对底图可能有轻微偏移，不影响示意阅读。</p>
+  </section>
+
+  <!-- ================= 逐日行程 ================= -->
+  <section id="itinerary">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Itinerary</span>
+      <h2>十三日 · 逐日路书<em>· 草原长歌</em></h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="tl-rail"><span class="tl-fill" id="tlFill"></span></div>
+      <!-- 日程卡片由 JS 渲染 -->
+    </div>
+  </section>
+
+  <!-- ================= 概览 ================= -->
+  <section id="overview">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Overview</span>
+      <h2>六段旅程总览</h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="table-card reveal"><div class="table-wrap">
+      <table>
+        <thead><tr><th>阶段</th><th>日期</th><th>核心地点</th><th>交通方式</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="--c:var(--s1)"></span><b>🏔 第一段</b></td><td>8/2 – 8/4</td><td>上海 → 承德</td><td>飞机 + 游览</td></tr>
+          <tr><td><span class="dot" style="--c:var(--s2)"></span><b>🌾 第二段</b></td><td>8/5 – 8/6</td><td>乌兰布统草原</td><td>自驾</td></tr>
+          <tr><td><span class="dot" style="--c:var(--s3)"></span><b>🐎 第三段</b></td><td>8/7 – 8/8</td><td>乌兰毛都草原</td><td>自驾</td></tr>
+          <tr><td><span class="dot" style="--c:var(--s4)"></span><b>🌋 第四段</b></td><td>8/9 – 8/11</td><td>阿尔山森林公园</td><td>自驾 + 火车</td></tr>
+          <tr><td><span class="dot" style="--c:var(--s5)"></span><b>🕌 第五段</b></td><td>8/12 – 8/13</td><td>乌兰浩特 → 长春</td><td>自驾 + 高铁</td></tr>
+          <tr><td><span class="dot" style="--c:var(--s6)"></span><b>✈ 返程</b></td><td>8/14</td><td>长春 → 上海 / 贵阳</td><td>高铁 / 飞机</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+  </section>
+
+  <!-- ================= 提示 ================= -->
+  <section id="tips">
+    <div class="sec-head reveal">
+      <span class="sec-eyebrow">Notes</span>
+      <h2>出发前请确认<em>· 温馨提示</em></h2>
+      <span class="sec-line"></span>
+    </div>
+    <div class="notes-grid">
+      <div class="note reveal"><span class="n-ico">⛽</span><h3>8/6 长途转场</h3><p>单日驾车约 6 小时，前一晚早休息；出发前加满油，草原路段加油站间距较远，建议轮流驾驶。</p></div>
+      <div class="note reveal"><span class="n-ico">🥾</span><h3>三潭峡量力而行</h3><p>阿尔山行程密集，三潭峡时间紧张或体力不足时可选择放弃，把时间留给天池与石塘林。</p></div>
+      <div class="note reveal"><span class="n-ico">🎫</span><h3>车票机票提前购</h3><p>8/13 乌兰浩特 → 长春、8/14 长春返程均有多个班次可选，暑期旺季请务必提前确认购票。</p></div>
+      <div class="note reveal"><span class="n-ico">🧥</span><h3>草原昼夜温差大</h3><p>8 月坝上夜间可能低于 15℃，紫外线强、蚊虫多：外套、防晒、驱蚊水、雨具一样都别落下。</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="foot-big">一路平安</span>
+  塞北行记 · 2026.08.02 — 08.14 · 内蒙古 & 东北 13 日环线 · 满载星光而归 🌿
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= 数据 ================= */
+var SEGS = {
+  1:{name:'第一段 · 承德', color:'#D99A2B'},
+  2:{name:'第二段 · 乌兰布统', color:'#4F9440'},
+  3:{name:'第三段 · 乌兰毛都', color:'#238883'},
+  4:{name:'第四段 · 阿尔山', color:'#D4593B'},
+  5:{name:'第五段 · 乌兰浩特', color:'#B03A5B'},
+  6:{name:'返程', color:'#4A7FB5'}
+};
+
+var DAYS = [
+ {n:1,dom:2,date:'8/2',week:'周日',seg:1,stay:0,trans:'✈️ 14:00–16:40',
+  title:'上海 ✈ 承德 · 夜观《康熙大典》',
+  chips:['上海','承德','康熙大典'],
+  rows:[{i:'🧭',k:'行程',v:'下午飞抵承德，晚上观看实景演出《康熙大典》'},
+        {i:'🍜',k:'美食',v:'羊汤 · 驴打滚 · 煎碗坨'},
+        {i:'🏨',k:'住宿',v:'承德皇家园林希尔顿欢朋酒店（冠峰路星悦万象广场）'}]},
+ {n:2,dom:3,date:'8/3',week:'周一',seg:1,stay:0,
+  title:'承德 · 调整休整',
+  chips:['自由活动','养精蓄锐'],
+  rows:[{i:'🧭',k:'行程',v:'全天休整、适应节奏，为坝上草原蓄力'},
+        {i:'🏨',k:'住宿',v:'承德皇家园林希尔顿欢朋酒店（同上）'}]},
+ {n:3,dom:4,date:'8/4',week:'周二',seg:1,stay:0,
+  title:'承德 · 避暑山庄',
+  chips:['避暑山庄景区'],
+  rows:[{i:'🧭',k:'行程',v:'游览避暑山庄景区（皇家园林，外八庙可选）'},
+        {i:'🏨',k:'住宿',v:'承德（同前夜）'}]},
+ {n:4,dom:5,date:'8/5',week:'周三',seg:2,stay:1,trans:'🚗 约3小时',
+  title:'承德 🚗 塞罕坝 → 乌兰布统',
+  chips:['塞罕坝东南门','牌楼拍照','七星湖','红山军马场'],
+  rows:[{i:'🧭',k:'导航',v:'塞罕坝国家森林公园东南门 → 牌楼拍照；途经七星湖，抵达乌兰布统'},
+        {i:'🎠',k:'玩乐',v:'军事游乐场（基础 / 摩托车付费）· 皇家御园晚宴'},
+        {i:'🍖',k:'美食',v:'手把肉 · 烤全羊'},
+        {i:'🏨',k:'住宿',v:'乌兰布统郭二子民族度假村（红山军马场创业路）'}]},
+ {n:5,dom:6,date:'8/6',week:'周四',seg:2,stay:2,trans:'🚗 约6小时',
+  title:'乌兰布统 🚗 长途转场 → 西乌珠穆沁旗',
+  chips:['热水坝','乌兰布统北门','热水镇','经棚*','黄岗梁','阿斯哈图石林','蒙古汗城','达里诺尔湿地','99公路'],
+  rows:[{i:'🛣️',k:'路线',v:'热水坝 → 乌兰布统北门 → 热水镇 → 经棚（原记"根河"）→ 黄岗梁 → 阿斯哈图石林 → 蒙古汗城旅游景区 → 达里诺尔湿地 → 99公路起点 → 西乌珠穆沁旗'},
+        {i:'⚠️',k:'提醒',v:'单日车程约 6 小时，出发前加满油、轮流驾驶'},
+        {i:'🏨',k:'住宿',v:'高客悦悦酒店（西乌珠穆沁旗商务宾馆）'}]},
+ {n:6,dom:7,date:'8/7',week:'周五',seg:3,stay:3,trans:'🚗 约1小时',
+  title:'西乌旗 🚗 乌兰毛都草原',
+  chips:['乌兰毛都草原'],
+  rows:[{i:'🧭',k:'行程',v:'短途转移，抵达乌兰毛都草原河谷'},
+        {i:'🏨',k:'住宿',v:'草原河谷酒店（乌兰毛都草原店）'}]},
+ {n:7,dom:8,date:'8/8',week:'周六',seg:3,stay:3,
+  title:'乌兰毛都 · 酒店活动日',
+  chips:['草原河谷酒店','悠闲一天'],
+  rows:[{i:'🏇',k:'玩乐',v:'酒店内草原活动，悠闲的一天'},
+        {i:'🏨',k:'住宿',v:'草原河谷酒店（同上）'}]},
+ {n:8,dom:9,date:'8/9',week:'周日',seg:4,stay:4,trans:'🚗 约1小时+',
+  title:'乌兰毛都 🚗 阿尔山',
+  chips:['白狼镇','南兴安二战遗址','阿尔山火车站','驼峰岭天池'],
+  rows:[{i:'🧭',k:'导航',v:'阿尔山市白狼镇 → 南兴安二战遗址（吃午饭）'},
+        {i:'🚉',k:'行程',v:'到阿尔山火车站换乘进站；森林公园：驼峰岭天池 · 乌苏浪子湖 · 三潭峡等'},
+        {i:'🏨',k:'住宿',v:'阿尔山渔家乐度假酒店（天池镇天池林场东500米）'}]},
+ {n:9,dom:10,date:'8/10',week:'周一',seg:4,stay:5,
+  title:'阿尔山深度游',
+  chips:['驼峰岭天池','大峡谷','龟背岩','石塘林','三潭峡'],
+  rows:[{i:'🌋',k:'玩乐',v:'驼峰岭天池 · 大峡谷 · 龟背岩 · 火山遗址'},
+        {i:'🍱',k:'中午',v:'景区内简单午饭 → 石塘林（火山熔岩地貌）'},
+        {i:'🌊',k:'下午',v:'三潭峡（可退，时间紧可不去）'},
+        {i:'🏨',k:'住宿',v:'阿尔山舒适之家酒店（伊尔施镇，距火车站 20km）'}]},
+ {n:10,dom:11,date:'8/11',week:'周二',seg:4,stay:6,
+  title:'阿尔山 → 玫瑰峰',
+  chips:['玫瑰峰','五里泉','温泉博物馆'],
+  rows:[{i:'🌄',k:'玩乐',v:'玫瑰峰花岗岩石林——夕阳下最红，白天看也是红褐色'},
+        {i:'🧭',k:'下午',v:'乌兰浩特市区 · 五里泉 · 温泉博物馆等'},
+        {i:'🏨',k:'住宿',v:'阿尔山哈伦酒店（利民街19号西间墅15栋）'}]},
+ {n:11,dom:12,date:'8/12',week:'周三',seg:5,stay:7,trans:'🚗 约3小时+',
+  title:'阿尔山 🚗 乌兰浩特',
+  chips:['成吉思汗庙'],
+  rows:[{i:'🛕',k:'行程',v:'成吉思汗庙——世界唯一的成吉思汗庙，蒙汉藏建筑风格'},
+        {i:'🏨',k:'住宿',v:'希岸酒店（乌兰浩特火车站五一广场店）'}]},
+ {n:12,dom:13,date:'8/13',week:'周四',seg:5,stay:8,trans:'🚄 13:20–17:07 / 18:25–18:59',
+  title:'乌兰浩特 🚄 长春',
+  chips:['五一会址','民族解放纪念馆'],
+  rows:[{i:'🚄',k:'交通',v:'高铁可选：13:20–17:07 或 18:25–18:59'},
+        {i:'🧭',k:'行程',v:'五一会址 / 内蒙古民族解放纪念馆（可选）'},
+        {i:'🏨',k:'住宿',v:'锦江之星凤凰酒店（长春南关镇店）'}]},
+ {n:13,dom:14,date:'8/14',week:'周五',seg:6,stay:8,
+  title:'长春 → 返程',
+  chips:['G8810 长春→上海','CZ6166 长春→青岛→贵阳'],
+  rows:[{i:'🚄',k:'方案A',v:'10:15–13:45 G8810 长春 → 上海'},
+        {i:'✈️',k:'方案B',v:'14:45–20:55 CZ6166 长春 → 青岛 → 贵阳'},
+        {i:'🏁',k:'结束',v:'行程圆满结束，回家！'}]}
+];
+
+var STAYS = [
+ {name:'承德', nights:'8/2–8/4 · 3晚', pos:[39.99,117.94], seg:1, days:[1,2,3]},
+ {name:'乌兰布统', nights:'8/5 · 1晚', pos:[42.53,117.33], seg:2, days:[4]},
+ {name:'西乌珠穆沁旗', nights:'8/6 · 1晚', pos:[44.59,117.60], seg:2, days:[5]},
+ {name:'乌兰毛都', nights:'8/7–8/8 · 2晚', pos:[46.28,121.25], seg:3, days:[6,7]},
+ {name:'阿尔山 · 天池镇', nights:'8/9 · 1晚', pos:[47.27,119.88], seg:4, days:[8]},
+ {name:'伊尔施镇', nights:'8/10 · 1晚', pos:[47.03,119.97], seg:4, days:[9]},
+ {name:'阿尔山市', nights:'8/11 · 1晚', pos:[47.18,119.94], seg:4, days:[10]},
+ {name:'乌兰浩特', nights:'8/12 · 1晚', pos:[46.07,122.09], seg:5, days:[11]},
+ {name:'长春', nights:'8/13–8/14 · 1晚', pos:[43.88,125.32], seg:6, days:[12,13]}
+];
+
+/* ================= 渲染时间轴（不依赖 Leaflet） ================= */
+var timeline = document.getElementById('timeline');
+timeline.insertAdjacentHTML('beforeend', DAYS.map(function(day){
+  var seg = SEGS[day.seg];
+  var chips = day.chips.map(function(c){return '<span>'+c+'</span>';}).join('<i>➜</i>');
+  var rows = day.rows.map(function(r){
+    return '<li><span class="r-ico">'+r.i+'</span><b>'+r.k+'</b><p>'+r.v+'</p></li>';
+  }).join('');
+  return '<article class="day-card reveal" id="day-'+day.n+'" data-stay="'+day.stay+'" style="--seg:'+seg.color+'">'
+    + '<div class="dc-node"><b>'+day.dom+'</b><i>8月</i></div>'
+    + '<header class="dc-top"><span class="dc-date">'+day.date+' · '+day.week+'</span>'
+    + '<span class="dc-seg">'+seg.name+'</span>'
+    + (day.trans ? '<span class="dc-trans">'+day.trans+'</span>' : '')
+    + '</header>'
+    + '<h3 class="dc-title">'+day.title+'</h3>'
+    + '<div class="dc-chips">'+chips+'</div>'
+    + '<ul class="dc-rows">'+rows+'</ul>'
+    + '<button class="dc-map" type="button">📍 在地图上定位</button>'
+    + '</article>';
+}).join(''));
+
+/* ================= 工具函数 ================= */
+function goDay(n){
+  var el = document.getElementById('day-'+n);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function showMapError(err){
+  var note = document.querySelector('.map-note');
+  if(note){
+    note.style.zIndex = 1000;
+    note.style.background = '#FFFDF4';
+    note.innerHTML = '⚠️ 地图未能加载（通常是网络无法访问 Leaflet / 瓦片 CDN）。<br>'
+      + '下方「逐日路书」「行程概览」不受影响，可正常查看。<br>'
+      + '<small style="color:#999">' + (err && err.message ? err.message : '') + '</small>';
+  }
+  if(window.console && console.error) console.error('地图初始化失败：', err);
+}
+
+/* ================= 地图（失败自动降级） ================= */
+var map = null, markers = [], driveLines = [], routeBounds = null, allBounds = null;
+
+/* 轻提示 */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById('mapToast');
+  if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3800);
+}
+
+/* 底图多源配置：高德优先（国内可达），海外源作回退；当前源失败或长时间无响应时自动切换下一源 */
+var TILESETS = {
+  topo: [
+    {label:'高德卫星影像', make:function(){ return [
+      L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}',
+        {maxZoom:18, subdomains:'1234'}),
+      L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?style=8&x={x}&y={y}&z={z}',
+        {maxZoom:18, subdomains:'1234', attribution:'&copy; 高德地图'})
+    ];}},
+    {label:'OpenTopoMap 地形', make:function(){ return [
+      L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+        {maxZoom:17, subdomains:'abc', attribution:'&copy; OpenStreetMap contributors · SRTM | &copy; OpenTopoMap'})
+    ];}}
+  ],
+  street: [
+    {label:'高德街道', make:function(){ return [
+      L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+        {maxZoom:18, subdomains:'1234', attribution:'&copy; 高德地图'})
+    ];}},
+    {label:'CARTO 街道', make:function(){ return [
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        {maxZoom:20, subdomains:'abcd', attribution:'&copy; OpenStreetMap contributors &copy; CARTO'})
+    ];}},
+    {label:'OpenStreetMap 街道', make:function(){ return [
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'})
+    ];}}
+  ]
+};
+var baseState = {type:'topo', idx:0, layers:[]};
+function applyBase(type, idx){
+  baseState.layers.forEach(function(l){ map.removeLayer(l); });
+  baseState.type = type; baseState.idx = idx;
+  var set = TILESETS[type][idx];
+  baseState.layers = set.make();
+  baseState.layers.forEach(function(l){ l.addTo(map); });
+  var errs = 0, started = 0, loaded = 0, switched = false;
+  function fallback(reason){
+    if(switched) return;
+    switched = true;
+    if(idx + 1 < TILESETS[type].length){
+      toast(reason + '，已自动切换 → ' + TILESETS[type][idx+1].label);
+      applyBase(type, idx + 1);
+    }else{
+      toast('底图瓦片加载失败，可尝试切换其他底图或检查网络');
+    }
+  }
+  baseState.layers[0].on('tileerror', function(){
+    if(++errs >= 5) fallback('「' + set.label + '」加载失败');
+  });
+  baseState.layers[0].on('tileloadstart', function(){ started++; });
+  baseState.layers[0].on('tileload', function(){ loaded++; });
+  setTimeout(function(){
+    if(started > 0 && loaded === 0) fallback('「' + set.label + '」长时间无响应');
+  }, 9000);
+  document.querySelectorAll('.map-basemap button').forEach(function(x){
+    x.classList.toggle('on', x.dataset.base === type);
+  });
+}
+
+function initMap(){
+  var DRIVES = [
+   {seg:1, pts:[[39.99,117.94],[40.00,117.93]]},
+   {seg:2, pts:[[40.00,117.93],[41.40,117.75],[41.95,117.76],[42.15,117.62],[42.28,117.55],[42.53,117.33]]},
+   {seg:2, pts:[[42.53,117.33],[42.93,117.55],[43.25,117.54],[43.10,117.85],[43.40,117.72],[44.45,117.50],[43.35,116.65],[43.55,116.95],[44.59,117.60]]},
+   {seg:3, pts:[[44.59,117.60],[45.60,119.60],[46.28,121.25]]},
+   {seg:4, pts:[[46.28,121.25],[46.70,120.70],[47.08,120.08],[47.13,120.02],[47.18,119.94],[47.27,119.88]]},
+   {seg:4, pts:[[47.27,119.88],[47.18,119.94],[47.03,119.97]]},
+   {seg:4, pts:[[47.03,119.97],[47.18,119.94],[47.38,119.92]]},
+   {seg:5, pts:[[47.18,119.94],[46.60,121.00],[46.07,122.09]]}
+  ];
+
+  /* 先算范围并设定视图：必须在添加任何矢量图层之前建立视图。
+     否则图层会在地图 load 前排队、load 时批量挂载，此时 SVG 渲染器
+     尚未初始化（_bounds 为空），polyline 挂载即崩溃（Leaflet 1.9.4 实测）。 */
+  var roadPts = [];
+  DRIVES.forEach(function(d){ roadPts = roadPts.concat(d.pts); });
+  roadPts = roadPts.concat([[46.07,122.09],[43.88,125.32]]);
+  routeBounds = L.latLngBounds(roadPts);
+  allBounds = L.latLngBounds(roadPts.concat([[31.23,121.47],[36.07,120.38],[26.65,106.63]]));
+
+  map = L.map('map',{zoomControl:false, renderer:L.svg({padding:0.5})});
+  map.fitBounds(routeBounds,{padding:[46,46]});
+  L.control.zoom({position:'bottomright'}).addTo(map);
+  L.control.scale({imperial:false, position:'bottomleft'}).addTo(map);
+
+  applyBase('topo', 0);   // 底图多源自动回退，见 TILESETS / applyBase
+
+  var driveGroup = L.layerGroup().addTo(map);
+  var flightGroup = L.layerGroup().addTo(map);
+  var railGroup = L.layerGroup().addTo(map);
+  var groups = {drive:driveGroup, flight:flightGroup, rail:railGroup};
+
+  DRIVES.forEach(function(d){
+    L.polyline(d.pts,{color:'#FFFDF4',weight:7,opacity:.85,lineCap:'round'}).addTo(driveGroup);
+    driveLines.push(L.polyline(d.pts,{color:SEGS[d.seg].color,weight:4,opacity:.95,lineCap:'round'}).addTo(driveGroup));
+  });
+
+  L.polyline([[31.23,121.47],[39.99,117.94]],{color:'#4A7FB5',weight:2.5,dashArray:'7 9',opacity:.85}).addTo(flightGroup);
+  L.polyline([[43.88,125.32],[36.07,120.38],[26.65,106.63]],{color:'#4A7FB5',weight:2.5,dashArray:'7 9',opacity:.85}).addTo(flightGroup);
+  L.polyline([[46.07,122.09],[43.88,125.32]],{color:'#7B5EA7',weight:3,dashArray:'2 8',opacity:.85,lineCap:'round'}).addTo(railGroup);
+  L.polyline([[43.88,125.32],[31.23,121.47]],{color:'#7B5EA7',weight:2.5,dashArray:'2 8',opacity:.6,lineCap:'round'}).addTo(railGroup);
+  var emojiIcon = function(t){ return L.divIcon({className:'',html:'<div class="fly-ico">'+t+'</div>',iconSize:[24,24],iconAnchor:[12,12]}); };
+  L.marker([35.6,119.7],{icon:emojiIcon('✈️'),interactive:false}).addTo(flightGroup);
+  L.marker([31.4,113.5],{icon:emojiIcon('✈️'),interactive:false}).addTo(flightGroup);
+  L.marker([45.0,123.7],{icon:emojiIcon('🚄'),interactive:false}).addTo(railGroup);
+
+  var WPS = [
+   ['避暑山庄',[40.00,117.93]],['塞罕坝东南门',[42.15,117.62]],['七星湖',[42.28,117.55]],
+   ['热水镇',[42.93,117.55]],['经棚（原记根河）',[43.25,117.54]],['黄岗梁',[43.10,117.85]],
+   ['阿斯哈图石林',[43.40,117.72]],['蒙古汗城',[44.45,117.50]],['达里诺尔湿地',[43.35,116.65]],
+   ['99公路起点',[43.55,116.95]],['白狼镇',[47.08,120.08]],['南兴安二战遗址',[47.13,120.02]],
+   ['阿尔山火车站',[47.177,119.943]],['驼峰岭天池',[47.29,119.85]],['乌苏浪子湖',[47.245,119.93]],
+   ['石塘林',[47.225,119.95]],['三潭峡',[47.21,119.98]],['玫瑰峰',[47.38,119.92]],['成吉思汗庙',[46.09,122.07]]
+  ];
+  WPS.forEach(function(w){
+    L.circleMarker(w[1],{radius:4,color:'#FFFDF4',weight:1.5,fillColor:'#16382E',fillOpacity:.9})
+     .bindTooltip(w[0],{className:'wp-tip',direction:'top',offset:[0,-6]}).addTo(map);
+  });
+
+  [['上海',[31.23,121.47]],['承德',[39.99,117.94]],['乌兰布统',[42.53,117.33]],['西乌旗',[44.59,117.60]],
+   ['乌兰毛都',[46.28,121.25]],['阿尔山',[47.18,119.94]],['乌兰浩特',[46.07,122.09]],['长春',[43.88,125.32]]
+  ].forEach(function(c){
+    L.marker(c[1],{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'',iconSize:[0,0]})})
+     .bindTooltip(c[0],{permanent:true,direction:'right',className:'city-label',offset:[9,0]}).addTo(map);
+  });
+
+  markers = STAYS.map(function(s){
+    var seg = SEGS[s.seg];
+    var d = s.days;
+    var label = d.length>1 ? d[0]+'–'+d[d.length-1] : ''+d[0];
+    var m = L.marker(s.pos,{icon:L.divIcon({className:'',
+      html:'<div class="dm" style="--c:'+seg.color+'">D'+label+'</div>', iconAnchor:[0,0]})});
+    var rows = d.map(function(n){
+      var day = DAYS[n-1];
+      return '<li><i style="background:'+seg.color+'">D'+n+'</i><div><b>'+day.date+' '+day.week+'</b> · '+day.title+'</div></li>';
+    }).join('');
+    m.bindPopup('<div class="pop"><div class="pop-h" style="--c:'+seg.color+'"><b>'+s.name+'</b><span>'+s.nights+'</span></div>'
+      + '<ul>'+rows+'</ul><button class="pop-btn" type="button">查看当日详情 ↓</button></div>');
+    m.on('popupopen',function(){
+      var pop = m.getPopup();
+      var btn = pop && pop.getElement && pop.getElement().querySelector('.pop-btn');
+      if(btn) btn.addEventListener('click',function(){ goDay(d[0]); });
+    });
+    m.addTo(map);
+    return m;
+  });
+
+  document.querySelectorAll('.lg-chip').forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var g = groups[chip.dataset.layer];
+      chip.classList.toggle('off');
+      if(chip.classList.contains('off')) map.removeLayer(g); else map.addLayer(g);
+    });
+  });
+  document.querySelectorAll('.map-views button').forEach(function(b){
+    b.addEventListener('click',function(){
+      map.fitBounds(b.dataset.view==='route'?routeBounds:allBounds,{padding:[46,46],duration:.9});
+    });
+  });
+  document.querySelectorAll('.map-basemap button').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(baseState.type === b.dataset.base) return;
+      applyBase(b.dataset.base, 0);
+      toast('底图已切换：' + TILESETS[b.dataset.base][0].label);
+    });
+  });
+
+  var drawn = false;
+  function drawRoute(){
+    if(drawn || !map) return; drawn = true;
+    driveLines.forEach(function(line,i){
+      var p = line._path;
+      if(!p || !p.getTotalLength) return;
+      var len = p.getTotalLength();
+      p.style.strokeDasharray = len+' '+len;
+      p.style.strokeDashoffset = len;
+      p.getBoundingClientRect();
+      p.style.transition = 'stroke-dashoffset 700ms ease '+(i*240)+'ms';
+      p.style.strokeDashoffset = '0';
+      setTimeout(function(){ p.style.strokeDasharray=''; p.style.transition=''; }, 700+i*240+150);
+    });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es,o){
+      if(es[0].isIntersecting){ drawRoute(); o.disconnect(); }
+    },{threshold:.2}).observe(document.getElementById('map'));
+  } else { setTimeout(drawRoute, 800); }
+
+  setTimeout(function(){ if(map) map.invalidateSize(); }, 300);
+}
+
+/* ================= Leaflet 多 CDN 加载器（国内源优先，逐源自动回退） ================= */
+var LEAFLET_CSS = [
+  'https://registry.npmmirror.com/leaflet/1.9.4/files/dist/leaflet.css',
+  'https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+];
+var LEAFLET_JS = [
+  'https://registry.npmmirror.com/leaflet/1.9.4/files/dist/leaflet.js',
+  'https://cdn.bootcdn.net/ajax/libs/leaflet/1.9.4/leaflet.min.js',
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+];
+function loadSeries(urls, make, onAttempt, done, fail){
+  var i = 0;
+  (function next(){
+    if(i >= urls.length){ fail(); return; }
+    var url = urls[i], el = make(url), settled = false;
+    onAttempt(url, i, urls.length);
+    var to = setTimeout(function(){ if(!settled){ settled = true; drop(el); i++; next(); } }, 7000);
+    function drop(node){ node.onload = node.onerror = null; if(node.parentNode) node.parentNode.removeChild(node); }
+    el.onload = function(){ if(settled) return; settled = true; clearTimeout(to); done(url); };
+    el.onerror = function(){ if(settled) return; settled = true; clearTimeout(to); drop(el); i++; next(); };
+  })();
+}
+var mapStarted = false;
+function startMap(){
+  if(mapStarted || typeof L === 'undefined') return;
+  mapStarted = true;
+  try{ initMap(); }catch(err){ showMapError(err); map = null; }
+}
+loadSeries(LEAFLET_CSS, function(url){
+  var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = url;
+  document.head.appendChild(l); return l;
+}, function(){}, function(){}, function(){});
+loadSeries(LEAFLET_JS, function(url){
+  var s = document.createElement('script'); s.src = url;
+  document.body.appendChild(s); return s;
+}, function(url, i, n){
+  var note = document.querySelector('.map-note');
+  if(note) note.innerHTML = '🗺 地图组件加载中…（CDN ' + (i+1) + ' / ' + n + '）';
+}, function(){
+  if(document.readyState === 'complete') startMap();
+  else window.addEventListener('load', startMap);
+}, function(){
+  showMapError(new Error('所有 Leaflet CDN 均无法访问（npmmirror / bootcdn / jsdelivr / cdnjs / unpkg），请检查网络后刷新重试'));
+});
+
+/* ================= 与地图无关的交互 ================= */
+timeline.addEventListener('click',function(e){
+  var btn = e.target.closest('.dc-map');
+  if(!btn) return;
+  var i = +btn.closest('.day-card').dataset.stay;
+  if(map && markers[i]){
+    map.flyTo(STAYS[i].pos, 9, {duration:1.1});
+    markers[i].openPopup();
+    var el = markers[i].getElement && markers[i].getElement();
+    if(el){
+      var dm = el.querySelector('.dm');
+      if(dm){ dm.classList.add('active'); setTimeout(function(){dm.classList.remove('active');},2200); }
+    }
+  }else{
+    goDay(STAYS[i].days[0]);
+  }
+});
+
+/* 滚动显现 */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el,i){
+  el.style.transitionDelay = (i%4)*70+'ms'; io.observe(el);
+});
+
+/* 数字滚动 */
+document.querySelectorAll('[data-count]').forEach(function(el){
+  var target = +el.dataset.count, suffix = el.dataset.suffix||'', t0 = performance.now();
+  (function tick(t){
+    var p = Math.min((t-t0)/1300,1);
+    el.textContent = Math.round(target*(1-Math.pow(1-p,3))) + suffix;
+    if(p<1) requestAnimationFrame(tick);
+  })(t0);
+});
+
+/* 时间轴进度线 */
+var tlFill = document.getElementById('tlFill');
+var ticking = false;
+function updateFill(){
+  var r = timeline.getBoundingClientRect();
+  tlFill.style.height = Math.min(Math.max(window.innerHeight*0.7 - r.top, 0), r.height)+'px';
+  ticking = false;
+}
+window.addEventListener('scroll',function(){
+  if(!ticking){ ticking = true; requestAnimationFrame(updateFill); }
+},{passive:true});
+window.addEventListener('resize',function(){ if(map) map.invalidateSize(); updateFill(); });
+window.addEventListener('load',function(){ if(map) map.invalidateSize(); updateFill(); });
+updateFill();
+
+})();
+</script>
+</body>
+</html>
